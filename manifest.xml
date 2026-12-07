@@ -70,7 +70,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaDownload/releases/download/6.1.8/com_phocadownload_v6.1.8.zip</downloadurl>
 		</downloads>
-		<sha512>9367c1d36d1dfb16558081800f21a41a5fb11fc84b71f04cd2a78588b6d8ab0ff117256c5252cb4fcf7744445fb8931da81e78fae954f67d57a1998d0b9ab912</sha512>
+		<sha512>7b12e33fcf9e9636e55afb4cced9a51338361d374f88e52e412f89c6f753accc665c29eeac980958d01e7f4013252b36bfee800afabee1134a0fe718947ba5c9</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>
