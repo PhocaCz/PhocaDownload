@@ -86,6 +86,14 @@ class PlayModel extends BaseDatabaseModel
 			//$wheres[] = "c.access <= " . (int) $aid;
 			//$wheres[] = "cc.access <= " . (int) $aid;
 		}*/
+
+		$user       = Factory::getUser();
+		$userLevels = implode(',', $user->getAuthorisedViewLevels());
+
+		// unaccessible_file = 1 -> file is displayed for all (play/preview is public)
+		// unaccessible_file = 0 -> file is hidden for users without access, so hide play/preview too
+		$wheres[] = '( (c.unaccessible_file = 1) OR (c.unaccessible_file = 0 AND c.access IN (' . $userLevels . ')) )';
+
 		$wheres[] = " c.published = 1";
 		$wheres[] = " c.approved = 1";
 		$wheres[] 	= " cc.published IN (1,2)";

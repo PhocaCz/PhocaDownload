@@ -3,6 +3,15 @@
 	<changelog>
 		<element>com_phocadownload</element>
 		<type>component</type>
+		<version>7.0.0Alpha4</version>
+		<addition>
+			<item><![CDATA[Added information on using files for play and preview]]></item>
+			<item><![CDATA[Added control for file for play]]></item>
+		</addition>
+	</changelog>
+	<changelog>
+		<element>com_phocadownload</element>
+		<type>component</type>
 		<version>7.0.0Alpha3</version>
 		<security>
 			<item><![CDATA[Fixed stored XSS via the Author Website field (front-end upload form)]]></item>
