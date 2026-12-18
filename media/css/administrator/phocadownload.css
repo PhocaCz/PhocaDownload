@@ -531,10 +531,6 @@ span.icon-32-approve {
 	max-width: fit-content;
 }
 
-.plupload_filelist .plupload_file_name {
-    width: auto;
-}
-
 #phocadownloadfiles .modal-body,
 #phocadownloadcats .modal-body {
 	padding: 10px;
@@ -603,54 +599,6 @@ span.icon-32-approve {
  .ph-info-item .icon-success {
 	 color: #3c763d;
  }
-
- /* Multiple Upload */
-
-
-ul.plupload_filelist li  {
-	padding-top: 15px;
-}
-
-ul.plupload_filelist li.plupload_file_name {
-	width: 35%;
-}
-ul.plupload_filelist li .plupload_file_name:before {
-	font-family: 'JoomlaFont' !important;
-	color: #d0d0d0;
-    content: "\13b2a";
-	float: left;
-	margin: 0px 5px 5px 0px;
-	padding-bottom: 2px;
-}
-
-.plupload_filelist {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: 5px dashed #d0d0d0 !important;
-	background: #f5f5f5;
-    border-radius: 0 !important;
-}
-
-li.plupload_droptext {
-    font-size: 200%;
-	color: #d0d0d0;
-	text-transform: uppercase;
-	font-weight: bold;
-
-}
-
-li.plupload_droptext:before {
-	font-family: 'JoomlaFont' !important;
-	color: #d0d0d0;
-    content: "\13b2a";
-	font-size: 200%;
-	text-align: center;
-	margin: 0px auto;
-	/*display: block-inline;*/
-	float:none;
-}
-
 
 #phAdminEdit .form-horizontal .tab-content {
 	position: relative;
@@ -1488,14 +1436,6 @@ li.plupload_droptext:before {
         font-weight: bold;
     }
 
-    .plupload_filelist {
-        background: transparent;
-    }
-
-    .plupload_filelist li {
-        background: transparent;
-    }
-
     .input-group-text.bg-light {
         background-color: #333 !important;
     }
@@ -1503,6 +1443,63 @@ li.plupload_droptext:before {
         background-color: #999;
     }
 
+}
+
+
+.com_phocadownload a[target=_blank]:before {
+	content: "" !important;
+}
+
+#toolbar a.btn.btn-small i {
+	margin-inline-end: .5rem;
+}
+
+.ph-extension-info-box {
+	background: #fff;
+	padding: 1em;
+} 
+
+.ph-extension-links-box {
+	margin-top: 1em;
+	padding: 1em;
+	background: #fff;
+}
+
+.ph-extension-info-box {
+
+	padding-bottom: 2em;
+}
+
+.tpl-bettom.com_phocadownload .ph-extension-info-box,
+.tpl-bettom.com_phocadownload .ph-extension-links-box {
+
+	background: #505050;
+
+}
+
+.tpl-bettom.com_phocadownload .ph-cpanel-logo {
+	background: #000;
+	padding-left: 1em;
+	margin-bottom: 1em;
+}
+
+
+.tpl-bettom.com_phocadownload .ph-cp-item-icon {
+    background: transparent;
+}
+
+.tpl-bettom.com_phocadownload .phi {
+
+	color: #fff !important;
+
+}
+
+.com_phocadownload .table > :not(caption) > * > * {
+    padding: 0.75rem 0.25rem;
+}
+
+.com_phocadownload .ph-multiple-table > :not(caption) > * > * {
+	padding: 0.15rem 0.25rem;
 }
 
 

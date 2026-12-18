@@ -50,32 +50,6 @@ class HtmlView extends BaseHtmlView
 
 
 
-		// Bootstrap 3 Layout
-	/*	$this->t['display_bootstrap3_layout']	= $this->t['p']->get( 'display_bootstrap3_layout', 0 );
-		if ((int)$this->t['display_bootstrap3_layout'] > 0) {
-
-			Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
-			if ((int)$this->t['display_bootstrap3_layout'] == 2) {
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.min.css' );
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.extended.css' );
-				// Loaded by jquery.framework;
-				$document->addScript(Uri::root(true).'/media/com_phocadownload/bootstrap/js/bootstrap.min.js');
-			}
-
-		/*	$document->addScript(Uri::root(true).'/media/com_phocadownload/js/jquery.matchHeight.js');
-			$document->addScriptDeclaration(
-			'jQuery(window).load(function(){
-				jQuery(\'.ph-thumbnail\').matchHeight();
-			});');*/
-
-			/*$document->addScript(JUri::root(true).'/media/com_phocadownload/js/jquery.equalheights.min.js');
-			$document->addScriptDeclaration(
-			'jQuery(window).load(function(){
-				jQuery(\'.ph-thumbnail\').equalHeights();
-			});');*//*
-
-		}*/
-
 		Front::renderMainJs();
 		Front::renderAllCSS();
 

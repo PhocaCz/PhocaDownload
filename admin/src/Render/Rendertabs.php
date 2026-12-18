@@ -25,9 +25,7 @@ class RenderTabs
     public function __construct() {
 
         $this->id = uniqid();
-        Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
-        //HTMLHelper::_('script', 'media/com_phocadownload/js/tabs/tabs.js', array('version' => 'auto'));
-        //HTMLHelper::_('stylesheet', 'media/com_phocadownload/js/tabs/tabs.css', array('version' => 'auto'));
+
 
         /** @var CMSWebApplicationInterface $app */
 $app = Factory::getApplication();

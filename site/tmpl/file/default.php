@@ -13,7 +13,11 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Layout\FileLayout;
+use Joomla\CMS\Uri\Uri;
 use Phoca\Component\Phocadownload\Administrator\Access\Access;
+use Phoca\Component\Phocadownload\Administrator\File\File as PhocaFile;
+use Phoca\Component\Phocadownload\Administrator\Path\Path as PhocaPath;
 use Phoca\Component\Phocadownload\Administrator\Path\Route as PhocaRoute;
 use Phoca\Component\Phocadownload\Administrator\Rate\Rate;
 use Phoca\Component\Phocadownload\Administrator\Render\Layout;
@@ -111,6 +115,19 @@ $app = Factory::getApplication();
 			$pdVideo = '';
 			$pdVideo = $l->displayVideo($v->video_filename, 1);
 
+			$pdAudio = '';
+			if (!empty($this->t['display_audio_player']) && isset($v->filename_play) && $v->filename_play != '' && PhocaFile::isAudio($v->filename_play)) {
+				$playFilePathSet = PhocaPath::getPathSet('fileplay');
+				$playFilePath = str_replace('../', Uri::base(true) . '/', $playFilePathSet['orig_rel_ds']);
+				$layoutAudioPlayer = new FileLayout('audio_player', null, array('component' => 'com_phocadownload'));
+				$pdAudio = $layoutAudioPlayer->render([
+					'id' => (int) $v->id,
+					'src' => $playFilePath . $v->filename_play,
+					'title' => (string) ($v->title != '' ? $v->title : $v->filename_play),
+					'index' => 0,
+				]);
+			}
+
 			if ($v->filename != '') {
 				$imageFileName = $l->getImageFileName($v->image_filename, $v->filename);
 
@@ -158,18 +175,23 @@ $app = Factory::getApplication();
 			$pdFileSize = '';
 			$fileSize = $l->getFilesize($v->filename);
 			if ($fileSize != '') {
+				$pdFileSize .= '<div class="pd-meta-row">';
 				$pdFileSize .= '<div class="pd-filesize-txt">'.Text::_('COM_PHOCADOWNLOAD_FILESIZE').':</div>';
 				$pdFileSize .= '<div class="pd-fl-m">'.$fileSize.'</div>';
+				$pdFileSize .= '</div>';
 			}
 
 			$pdVersion = '';
 			if ($v->version != '') {
+				$pdVersion .= '<div class="pd-meta-row">';
 				$pdVersion .= '<div class="pd-version-txt">'.Text::_('COM_PHOCADOWNLOAD_VERSION').':</div>';
 				$pdVersion .= '<div class="pd-fl-m">'.$v->version.'</div>';
+				$pdVersion .= '</div>';
 			}
 
 			$pdLicense = '';
 			if ($v->license != '') {
+				$pdLicense .= '<div class="pd-meta-row">';
 				if ($v->license_url != '') {
 					$pdLicense .= '<div class="pd-license-txt">'.Text::_('COM_PHOCADOWNLOAD_LICENSE').':</div>';
 					$pdLicense .= '<div class="pd-fl-m"><a href="'.htmlspecialchars($v->license_url, ENT_QUOTES, 'UTF-8').'" target="_blank">'.$v->license.'</a></div>';
@@ -177,10 +199,12 @@ $app = Factory::getApplication();
 					$pdLicense .= '<div class="pd-license-txt">'.Text::_('COM_PHOCADOWNLOAD_LICENSE').':</div>';
 					$pdLicense .= '<div class="pd-fl-m">'.$v->license.'</div>';
 				}
+				$pdLicense .= '</div>';
 			}
 
 			$pdAuthor = '';
 			if ($v->author != '') {
+				$pdAuthor .= '<div class="pd-meta-row">';
 				if ($v->author_url != '') {
 					$pdAuthor .= '<div class="pd-author-txt">'.Text::_('COM_PHOCADOWNLOAD_AUTHOR').':</div>';
 					//$pdAuthor .= '<div class="pd-fl-m"><a href="'.$v->author_url.'" target="_blank">'.$v->author.'</a></div>';
@@ -189,25 +213,32 @@ $app = Factory::getApplication();
 					$pdAuthor .= '<div class="pd-author-txt">'.Text::_('COM_PHOCADOWNLOAD_AUTHOR').':</div>';
 					$pdAuthor .= '<div class="pd-fl-m">'.$v->author.'</div>';
 				}
+				$pdAuthor .= '</div>';
 			}
 
 			$pdAuthorEmail = '';
 			if ($v->author_email != '') {
+				$pdAuthorEmail .= '<div class="pd-meta-row">';
 				$pdAuthorEmail .= '<div class="pd-email-txt">'.Text::_('COM_PHOCADOWNLOAD_EMAIL').':</div>';
 				$pdAuthorEmail .= '<div class="pd-fl-m">'. $l->getProtectEmail($v->author_email).'</div>';
+				$pdAuthorEmail .= '</div>';
 			}
 
 			$pdFileDate = '';
 			$fileDate = $l->getFileDate($v->filename, $v->date);
 			if ($fileDate != '') {
+				$pdFileDate .= '<div class="pd-meta-row">';
 				$pdFileDate .= '<div class="pd-date-txt">'.Text::_('COM_PHOCADOWNLOAD_DATE').':</div>';
 				$pdFileDate .= '<div class="pd-fl-m">'.$fileDate.'</div>';
+				$pdFileDate .= '</div>';
 			}
 
 			$pdDownloads = '';
 			if ($this->t['display_downloads'] == 1) {
+				$pdDownloads .= '<div class="pd-meta-row">';
 				$pdDownloads .= '<div class="pd-downloads-txt">'.Text::_('COM_PHOCADOWNLOAD_DOWNLOADS').':</div>';
 				$pdDownloads .= '<div class="pd-fl-m">'.$v->hits.' x</div>';
+				$pdDownloads .= '</div>';
 
 				/*for ($i = 2; $i < 1001; $i++) {
 					if (($v->hits > 1 && $v->hits < 5)
@@ -309,8 +340,9 @@ $app = Factory::getApplication();
 			echo '<div class="pd-filebox">';
 			echo '<div class="row ">';
 			echo '<div class="col-sm-12 col-md-12">';
+			echo '<div class="pd-file-main">';
+			echo '<div class="pd-file-main-content">';
 			echo $pdTitle;
-			echo $pdImage;
 			echo $pdFile;
 			echo $pdFileSize;
 			echo $pdVersion;
@@ -319,21 +351,42 @@ $app = Factory::getApplication();
 			echo $pdAuthorEmail;
 			echo $pdFileDate;
 			echo $pdDownloads;
+			echo '</div>';
+			echo $pdImage;
+			echo '</div>';
 			echo $pdDescription;
 			echo $pdFeatures;
 			echo $pdChangelog;
 			echo $pdNotes;
-			if ($pdVideo != '') {
-				echo '<div class="pd-video">' . $pdVideo . '</div>';
-			}
+			
+			
 			if ($pdRating != '') {
 				echo '<div class="pd-rating">' . $pdRating . '</div>';
 			}
 			echo '</div></div>'; // end col, end row
 
+			if ($pdVideo != '') {
+				echo '<div class="row ">';
+				echo '<div class="col-sm-12 col-md-12">';
+				echo '<div class="pd-video">' . $pdVideo . '</div>';
+				echo '</div></div>'; // end col, end row
+			}
+
+			if ($pdAudio != '') {
+				echo '<div class="row ">';
+				echo '<div class="col-sm-12 col-md-12">';
+				echo '<div class="pd-audio pd-audio-wrap">' . $pdAudio . '</div>';
+				Front::renderAudioPlayerAssets();
+				if (!empty($this->t['display_audio_player_dock'])) {
+					$layoutAudioDock = new FileLayout('audio_player_dock', null, array('component' => 'com_phocadownload'));
+					echo $layoutAudioDock->render([]);
+				}
+				
+			}
+
 
 			echo '<div class="row ">';
-			echo '<div class="col-sm-12 col-md-12">';
+			echo '<div class="col-sm-12 col-md-12 pd-file-meta-right">';
 			if ($this->t['display_mirror_links'] == 5 || $this->t['display_mirror_links'] == 6) {
 				echo '<div class="pd-buttons-bp">'.$pdMirrorLink2.'</div>';
 				echo '<div class="pd-buttons-bp">'.$pdMirrorLink1.'</div>';

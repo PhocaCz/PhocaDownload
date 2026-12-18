@@ -52,13 +52,13 @@ if ($this->manager == 'filemultiple') {
 		echo '<tr>'
 		.'<td><div style="display:none">'.$checked.'</div></td>'
 		.'<td>'
-		.'<a href="#" onclick="if (window.parent) window.parent.'. $this->fce.'(\'' .$this->_tmp_file->path_with_name_relative_no.'\')">'
+		.'<a href="#" onclick="if (window.parent) window.parent.'. $this->fce.'(\''.htmlspecialchars($this->field, ENT_QUOTES, 'UTF-8').'\', \'' .$this->_tmp_file->path_with_name_relative_no.'\')">'
 		. HTMLHelper::_( 'image', str_replace( '../', '', $this->_tmp_file->path_without_name_relative), Text::_('COM_PHOCADOWNLOAD_INSERT'), array('title' => Text::_('COM_PHOCADOWNLOAD_INSERT_ICON'), 'class' => 'pd-file-image'))
 		.'</a>'
 		.'</td><td>'
 		.'<div class="ph-files-row">'
 		.'<div>'
-		.'<a href="#" onclick="if (window.parent) window.parent.'. $this->fce.'(\'' . $this->_tmp_file->path_with_name_relative_no.'\')">'
+		.'<a href="#" onclick="if (window.parent) window.parent.'. $this->fce.'(\''.htmlspecialchars($this->field, ENT_QUOTES, 'UTF-8').'\', \'' . $this->_tmp_file->path_with_name_relative_no.'\')">'
 		. $this->_tmp_file->name
 		.'</a>'
 		.'</div>'
@@ -73,13 +73,13 @@ if ($this->manager == 'filemultiple') {
 		echo '<tr>'
 		.'<td><div style="display:none">'.$checked.'</div></td>'
 		.'<td>'
-		.'<a href="#" onclick="if (window.parent) window.parent.'. $this->fce.'(\'' .$this->_tmp_file->path_with_name_relative_no.'\')">'
+		.'<a href="#" onclick="if (window.parent) window.parent.'. $this->fce.'(\''.htmlspecialchars($this->field, ENT_QUOTES, 'UTF-8').'\', \'' .$this->_tmp_file->path_with_name_relative_no.'\')">'
 		. HTMLHelper::_( 'image', $this->t['i'].'icon-file.png', '', Text::_('COM_PHOCADOWNLOAD_INSERT_FILENAME'))
 		.'</a>'
 		.'</td><td>'
 		.'<div class="ph-files-row">'
 		.'<div>'
-		.'<a href="#" onclick="if (window.parent) window.parent.'. $this->fce.'(\'' .$this->_tmp_file->path_with_name_relative_no.'\')">'
+		.'<a href="#" onclick="if (window.parent) window.parent.'. $this->fce.'(\''.htmlspecialchars($this->field, ENT_QUOTES, 'UTF-8').'\', \'' .$this->_tmp_file->path_with_name_relative_no.'\')">'
 		. $this->_tmp_file->name
 		.'</a>'
 		.'</div>'

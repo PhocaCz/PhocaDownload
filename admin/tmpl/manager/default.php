@@ -196,14 +196,18 @@ if ($this->t['displaytabs'] > 0) {
 	$activeTab = '';
 	if (isset($this->t['tab']) && $this->t['tab'] != '') {
 	    $activeTab = $this->t['tab'];
-    } else  {
+    } else if ((int)$this->t['enablemultiple'] > 0) {
 		$activeTab = 'multipleupload';
+	} else {
+		$activeTab = 'upload';
 	}
 
 	echo $r->startTabs($activeTab);
 
 	$tabs = [];
-	$tabs['multipleupload'] = '<span class="ph-cp-item"><i class="phi phi-fs-s phi-fc-bl duotone icon-upload"></i></span>' . '&nbsp;'.Text::_('COM_PHOCADOWNLOAD_MULTIPLE_UPLOAD');
+	if ((int)$this->t['enablemultiple'] > 0) {
+		$tabs['multipleupload'] = '<span class="ph-cp-item"><i class="phi phi-fs-s phi-fc-bl duotone icon-upload"></i></span>' . '&nbsp;'.Text::_('COM_PHOCADOWNLOAD_MULTIPLE_UPLOAD');
+	}
 	$tabs['upload'] = '<span class="ph-cp-item"><i class="phi phi-fs-s phi-fc-bd duotone icon-upload"></i></span>' . '&nbsp;'.Text::_('COM_PHOCADOWNLOAD_UPLOAD');
 
 	if (!empty($this->t['javaupload'])) {
@@ -214,9 +218,11 @@ if ($this->t['displaytabs'] > 0) {
 
 	echo $r->navigation($tabs, $activeTab);
 
-	echo $r->startTab('multipleupload', $tabs['multipleupload'], $activeTab == 'multipleupload' ? 'active' : '');
-	echo $this->loadTemplate('multipleupload');
-	echo $r->endTab();
+	if ((int)$this->t['enablemultiple'] > 0) {
+		echo $r->startTab('multipleupload', $tabs['multipleupload'], $activeTab == 'multipleupload' ? 'active' : '');
+		echo $this->loadTemplate('multipleupload');
+		echo $r->endTab();
+	}
 
 	echo $r->startTab('upload', $tabs['upload'], $activeTab == 'upload' ? 'active' : '');
 	echo $this->loadTemplate('upload');

@@ -26,6 +26,11 @@ use Phoca\Component\Phocadownload\Administrator\Utils\Utils;
 $l = new Layout();
 
 $layoutCM 	= new FileLayout('category_modal', null, array('component' => 'com_phocadownload'));
+$layoutAudioPlayer = new FileLayout('audio_player', null, array('component' => 'com_phocadownload'));
+$layoutAudioDock   = new FileLayout('audio_player_dock', null, array('component' => 'com_phocadownload'));
+$audioTrackIndex   = 0;
+$playFilePathSet   = PhocaPath::getPathSet('fileplay');
+$playFilePath      = str_replace('../', Uri::base(true) . '/', $playFilePathSet['orig_rel_ds']);
 
 if (!empty($this->files)) {
 	foreach ($this->files as $v) {
@@ -157,10 +162,10 @@ if (!empty($this->files)) {
 					if ($this->t['play_popup_window'] == 1) {
 
 						// Special height for music only
-						$buttonPlOptions = $this->t['buttonpl']->options;
+						$buttonPlOptions = $this->t['buttonpl']->get('options');
 						$dataType = 'play';
 						if ($fileExt == 'mp3' || $fileExt == 'ogg') {
-							$buttonPlOptions = $this->t['buttonpl']->optionsmp3;
+							$buttonPlOptions = $this->t['buttonpl']->get('optionsmp3');
 							$dataType="play-thin";
 						}
 
@@ -168,10 +173,10 @@ if (!empty($this->files)) {
 					} else {
 
 						// Special height for music only
-						$buttonPlOptions = $this->t['buttonpl']->optionsB;
+						$buttonPlOptions = $this->t['buttonpl']->get('optionsB');
 						$dataType = 'play';
 						if ($fileExt == 'mp3' || $fileExt == 'ogg') {
-							$buttonPlOptions = $this->t['buttonpl']->optionsmp3B;
+							$buttonPlOptions = $this->t['buttonpl']->get('optionsmp3B');
 							$dataType="play-thin";
 						}
 
@@ -205,7 +210,7 @@ if (!empty($this->files)) {
 					//$pdButtonPreview	.= '<div class="pd-button-preview">';
 
 					if ($this->t['preview_popup_window'] == 1) {
-						$pdButtonPreview .= '<a  class="btn btn-warning" href="'.$previewLink.'" onclick="'. $this->t['buttonpr']->options.'" >'. Text::_('COM_PHOCADOWNLOAD_PREVIEW').'</a>';
+						$pdButtonPreview .= '<a  class="btn btn-warning" href="'.$previewLink.'" onclick="'. $this->t['buttonpr']->get('options').'" >'. Text::_('COM_PHOCADOWNLOAD_PREVIEW').'</a>';
 					} else {
 						if ($fileExt == 'pdf') {
 							// Iframe - modal
@@ -425,7 +430,7 @@ if (!empty($this->files)) {
 			} else if ($this->t['display_detail'] == 2) {
 
 				// Bootstrap
-				$buttonDOptions = $this->t['buttond']->options;
+				$buttonDOptions = $this->t['buttond']->get('options');
 				$detailLink 	= Route::_(PhocaRoute::getFileRoute($v->id, $this->catitem[$v->id]->id,$v->alias, $this->catitem[$v->id]->alias, 0, 'detail').$this->t['limitstarturl']);
 				//$pdButtonDetails = '<div class="pd-button-details">';
 
@@ -444,7 +449,7 @@ if (!empty($this->files)) {
 
 				$detailLink 	= Route::_(PhocaRoute::getFileRoute($v->id, $this->catitem[$v->id]->id,$v->alias, $this->catitem[$v->id]->alias, 0, 'detail').$this->t['limitstarturl']);
 				//$pdButtonDetails = '<div class="pd-button-details">';
-				$buttonDOptions = $this->t['buttond']->options;
+				$buttonDOptions = $this->t['buttond']->get('options');
 				$pdButtonDetails = '<a class="btn btn-info" href="'.$detailLink.'" onclick="'. $buttonDOptions.'">'. Text::_('COM_PHOCADOWNLOAD_DETAILS').'</a>';
 
 				//$pdButtonDetails .= '</div>';
@@ -508,6 +513,18 @@ if (!empty($this->files)) {
 			/// pdvideo
 			$pdVideo = $l->displayVideo($v->video_filename, 0);
 
+			/// pdaudio
+			$pdAudio = '';
+			if (!empty($this->t['display_audio_player']) && isset($v->filename_play) && $v->filename_play != '' && PhocaFile::isAudio($v->filename_play)) {
+				$pdAudio = $layoutAudioPlayer->render([
+					'id' => (int) $v->id,
+					'src' => $playFilePath . $v->filename_play,
+					'title' => (string) ($v->title != '' ? $v->title : $v->filename_play),
+					'index' => $audioTrackIndex,
+				]);
+				$audioTrackIndex++;
+			}
+
 
 			// ---------------------------------------------------
 			// Output
@@ -535,7 +552,7 @@ if (!empty($this->files)) {
 				echo '</div>';
 
 				// ======= ROW 1 RIGHT
-				echo '<div class="col-sm-'.$this->t['bt_cat_col_right'].' col-md-'.$this->t['bt_cat_col_right'].'">';
+				echo '<div class="col-sm-'.$this->t['bt_cat_col_right'].' col-md-'.$this->t['bt_cat_col_right'].' pd-buttons-row">';
 
 				echo '<div class="pd-button-box-bt">'.$pdButtonDownload . '</div>';
 				echo '<div class="pd-button-box-bt">'.$pdButtonDetails . '</div>';
@@ -545,6 +562,14 @@ if (!empty($this->files)) {
 				echo '</div>';
 
 				echo '</div>';// end row
+
+				if ($pdAudio != '') {
+					echo '<div class="row">';
+					echo '<div class="col-sm-12 col-md-12 pd-audio-wrap">';
+					echo $pdAudio;
+					echo '</div>';
+					echo '</div>';
+				}
 
 				// ======== ROW 2 LEFT
 				echo '<div class="row pd-row2-bp">';
@@ -557,7 +582,7 @@ if (!empty($this->files)) {
 				echo '</div>';
 
 				// ======== ROW 2 RIGHT
-				echo '<div class="col-sm-6 col-md-6">';
+				echo '<div class="col-sm-6 col-md-6 pd-row2-right">';
 
 				if ($this->t['display_mirror_links'] == 4 || $this->t['display_mirror_links'] == 6) {
 					if ($pdMirrorLink2 != '') {
@@ -654,5 +679,12 @@ if (!empty($this->files)) {
 	$d          = [];
     $d['t']     = $this->t;
 	echo $layoutCM->render($d);
+
+	if ($audioTrackIndex > 0) {
+		Front::renderAudioPlayerAssets();
+		if (!empty($this->t['display_audio_player_dock'])) {
+			echo $layoutAudioDock->render([]);
+		}
+	}
 }
 ?>

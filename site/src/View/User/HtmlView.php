@@ -52,8 +52,13 @@ class HtmlView extends BaseHtmlView
 		$userLevels			= implode (',', $user->getAuthorisedViewLevels());
 
 		$this->t['pi']		= 'media/com_phocadownload/images/';
-		$this->t['pp']		= 'index.php?option=com_phocadownload&view=user&controller=user';
-		$this->t['pl']		= 'index.php?option=com_users&view=login&return='.base64_encode($this->t['pp'].'&Itemid='. $app->getInput()->get('Itemid', 0, 'int'));
+		//$this->t['pp']		= 'index.php?option=com_phocadownload&view=user&controller=user';
+		//$this->t['pl']		= 'index.php?option=com_users&view=login&return='.base64_encode($this->t['pp'].'&Itemid='. $app->getInput()->get('Itemid', 0, 'int'));
+
+		$itemId = $app->getInput()->get('Itemid', 0, 'int');
+		$targetUrl = 'index.php?option=com_phocadownload&view=user' . ($itemId ? '&Itemid=' . $itemId : '');
+		$this->t['pp'] = $targetUrl;
+		$this->t['pl'] = 'index.php?option=com_users&view=login&return=' . base64_encode(Route::_($targetUrl, false));
 
 		$neededAccessLevels	= Access::getNeededAccessLevels();
 		$access				= Access::isAccess($user->getAuthorisedViewLevels(), $neededAccessLevels);
@@ -67,20 +72,28 @@ class HtmlView extends BaseHtmlView
 		Front::renderMainJs();
 		Front::renderAllCSS();
 
-		Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
 		
 		$document	= $app->getDocument();
 		$app = Factory::getApplication();
         $wa  = $document->getWebAssetManager();
+
+		$message = json_encode(Text::_('COM_PHOCADOWNLOAD_PLEASE_SELECT_CATEGORY'));
+
 		$wa->addInlineScript(
-		'jQuery(document).ready(function(){
-			jQuery(\'.phfileuploadcheckcat\').click(function(){
-			if( !jQuery(\'#catid\').val() || jQuery(\'#catid\').val() == 0) { 
-				alert(\''.Text::_('COM_PHOCADOWNLOAD_PLEASE_SELECT_CATEGORY').'\'); return false;
-			} else {
-				return true;
-			}
-		})});'
+			'document.addEventListener(\'DOMContentLoaded\', function () {
+				document.querySelectorAll(\'.phfileuploadcheckcat\').forEach(function (button) {
+					button.addEventListener(\'click\', function (event) {
+						var catSelect = document.getElementById(\'catid\');
+						var catVal = catSelect ? catSelect.value : \'\';
+
+						if (!catVal || catVal === \'0\') {
+							alert(' . $message . ');
+							event.preventDefault();
+							return false;
+						}
+					});
+				});
+			});'
 		);
 
 
@@ -364,29 +377,6 @@ class HtmlView extends BaseHtmlView
 		//$session = J$app->getSession();
 		//$this->assignRef('session', $session);
 
-		// Bootstrap 3 Layout
-		/*$this->t['display_bootstrap3_layout']	= $this->t['p']->get( 'display_bootstrap3_layout', 0 );
-		if ($this->t['display_bootstrap3_layout'] > 0) {
-
-			Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
-			if ((int)$this->t['display_bootstrap3_layout'] == 2) {
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.min.css' );
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.extended.css' );
-			}
-			// Loaded by jquery.framework;
-			//$document->addScript(JUri::root(true).'/media/com_phocadownload/bootstrap/js/bootstrap.min.js');
-		/*	$document->addScript(Uri::root(true).'/media/com_phocadownload/js/jquery.equalheights.min.js');
-			$document->addScriptDeclaration(
-			'jQuery(window).load(function(){
-				jQuery(\'.ph-thumbnail\').equalHeights();
-			});');*//*
-		}
-
-		if ($this->t['display_bootstrap3_layout'] > 0) {
-			parent::display('bootstrap');
-		} else {
-			parent::display($tpl);
-		}*/
 
 		parent::display($tpl);
 	}

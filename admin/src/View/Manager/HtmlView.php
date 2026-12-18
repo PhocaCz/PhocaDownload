@@ -55,7 +55,7 @@ $app = Factory::getApplication();
 		$this->t		= Utils::setVars('manager');
 		$this->r 		= new AdminView();
 		$this->field	= Factory::getApplication()->getInput()->get('field');
-		$this->fce 		= 'phocaSelectFileName_'.$this->field;
+		$this->fce 		= 'phDownloadSelectFile';
 		$this->returnUrl = base64_encode(Uri::getInstance()->toString());
 		$this->folderstate	= $this->get('FolderState');
 		$this->files		= $this->get('Files');
@@ -70,11 +70,9 @@ $app = Factory::getApplication();
 
 		$params = ComponentHelper::getParams($this->t['o']);
 
-		$this->t['multipleuploadchunk']	= $params->get( 'multiple_upload_chunk', 0 );
 		$this->t['uploadmaxsize'] 		= $params->get( 'upload_maxsize', 3145728 );
 		$this->t['uploadmaxsizeread'] 	= PhocaFile::getFileSizeReadable($this->t['uploadmaxsize']);
 		$this->t['enablemultiple'] 		= $params->get( 'enable_multiple_upload_admin', 1 );
-		$this->t['multipleuploadmethod'] = $params->get( 'multiple_upload_method', 4 );
 
 		$this->currentFolder = '';
 		if (isset($this->folderstate->folder) && $this->folderstate->folder != '') {
@@ -92,7 +90,7 @@ $app = Factory::getApplication();
 		$this->t['displaytabs']++;
 
 		// MULTIPLE UPLOAD
-		if((int)$this->t['enablemultiple']  >= 0) {
+		if ((int)$this->t['enablemultiple'] > 0) {
 			$this->t['currenttab']['multipleupload'] = $this->t['displaytabs'];
 			$this->t['displaytabs']++;
 		}
@@ -143,24 +141,17 @@ $app = Factory::getApplication();
 			$this->t['mu_response_msg'] = '';
 		}
 
-		if((int)$this->t['enablemultiple']  >= 0) {
+		if ((int)$this->t['enablemultiple'] > 0) {
 
 			UploadMultiple::renderMultipleUploadLibraries();
 			$mU						= new UploadMultiple();
-			$mU->frontEnd			= 0;
-			$mU->method				= $this->t['multipleuploadmethod'];
-			$mU->url				= Uri::base().'index.php?option=com_phocadownload&task=upload.multipleupload&amp;'
+			$mU->url				= Uri::base().'index.php?option=com_phocadownload&task=upload.multipleupload&'
 									 .$this->session->getName().'='.$this->session->getId().'&'
 									 . Session::getFormToken().'=1&tab=multipleupload&manager='.Utils::filterValue($this->manager, 'alphanumeric').'&field='.Utils::filterValue($this->field, 'alphanumeric2').'&folder='. Utils::filterValue($this->currentFolder, 'folderpath');
-			$mU->reload				= Uri::base().'index.php?option=com_phocadownload&view=manager'
-									.str_replace('&amp;', '&', $group['c']).'&'
-									.$this->session->getName().'='.$this->session->getId().'&'
-									. Session::getFormToken().'=1&tab=multipleupload&'
-									.'manager='.Utils::filterValue($this->manager, 'alphanumeric').'&field='.Utils::filterValue($this->field, 'alphanumeric2').'&folder='. Utils::filterValue($this->currentFolder, 'folderpath');
-			$mU->maxFileSize		= UploadMultiple::getMultipleUploadSizeFormat($this->t['uploadmaxsize']);
-			$mU->chunkSize			= '1mb';
-
-			$mU->renderMultipleUploadJS(0, $this->t['multipleuploadchunk']);
+			$mU->maxFileSize		= (int)$this->t['uploadmaxsize'];
+			$mU->maxFileSizeLabel	= $mU->maxFileSize > 0
+				? sprintf(Text::_('COM_PHOCADOWNLOAD_UPLOAD_MAX_SIZE_LABEL'), PhocaFile::getFileSizeReadable($mU->maxFileSize))
+				: Text::_('COM_PHOCADOWNLOAD_UPLOAD_NO_SIZE_LIMIT');
 			$this->t['mu_output']= $mU->getMultipleUploadHTML();
 		}
 

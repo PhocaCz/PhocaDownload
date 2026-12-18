@@ -51,6 +51,56 @@ $app = Factory::getApplication();
 			->useScript('bootstrap.modal');
     }
 
+    public static function isAudioPlayerEnabled(int $viewType): bool
+    {
+        $params = ComponentHelper::getParams('com_phocadownload');
+
+        if ((int)$params->get('display_audio_player', 0) !== 1) {
+            return false;
+        }
+
+        $rawViews = $params->get('display_audio_player_views', [1, 2, 3]);
+        if (is_string($rawViews)) {
+            $views = array_map('intval', array_filter(explode(',', $rawViews), 'strlen'));
+        } else {
+            $views = array_map('intval', (array)$rawViews);
+        }
+
+        return in_array($viewType, $views, true);
+    }
+
+    public static function isAudioDockEnabled(): bool
+    {
+        $params = ComponentHelper::getParams('com_phocadownload');
+        return (int)$params->get('display_audio_player', 0) === 1
+            && (int)$params->get('display_audio_player_dock', 0) === 1;
+    }
+
+    public static function renderAudioPlayerAssets(): void
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+
+        $app = Factory::getApplication();
+        $doc = $app->getDocument();
+
+        $oLang = [
+            'play' => Text::_('COM_PHOCADOWNLOAD_AUDIO_PLAY'),
+            'pause' => Text::_('COM_PHOCADOWNLOAD_AUDIO_PAUSE'),
+            'of' => Text::_('COM_PHOCADOWNLOAD_AUDIO_OF'),
+            'loadError' => Text::_('COM_PHOCADOWNLOAD_AUDIO_LOAD_ERROR'),
+        ];
+
+        $doc->addScriptOptions('phLangPDAudio', $oLang);
+
+        $wa = $doc->getWebAssetManager();
+        $wa->registerAndUseStyle('com_phocadownload.audioplayer.css', 'media/com_phocadownload/css/main/audioplayer.css', ['version' => 'auto']);
+        $wa->registerAndUseScript('com_phocadownload.audioplayer.js', 'media/com_phocadownload/js/audioplayer.js', ['version' => 'auto'], ['defer' => true]);
+    }
+
 	public static function renderAllCSS($noBootStrap = 0) {
 		/** @var CMSWebApplicationInterface $app */
 $app = Factory::getApplication();
@@ -283,12 +333,11 @@ $app = Factory::getApplication();
 		return $css;
 	}
 
-	public static function renderBootstrapModalJs($item = '.btn') {
+	/* public static function renderBootstrapModalJs($item = '.btn') {
 
-		/** @var CMSWebApplicationInterface $app */
-$app = Factory::getApplication();
+    $app = Factory::getApplication();
 		$document	= $app->getDocument();
-		Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
+		Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('j query');
 		$s = '
 		jQuery(document).ready(function(){
 			
@@ -330,16 +379,17 @@ $app = Factory::getApplication();
 
 							//jQuery($target).modal({ show: true });
 						}
-					});*/
+					});*//*
 				}
 				
 			});
 		});';
-        /** @var CMSWebApplicationInterface $app */
-$app = Factory::getApplication();
+
+        $app = Factory::getApplication();
         $wa  = $app->getDocument()->getWebAssetManager();
 		$wa->addInlineScript($s);
 	}
+    */
 
 	/* Launch
 	<a type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#phModalDetail" data-href="..." data-height="500px">..</a>

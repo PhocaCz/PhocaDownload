@@ -77,6 +77,8 @@ class HtmlView extends BaseHtmlView
 		$this->t['display_description'] 	= $this->t['p']->get( 'display_description', 3 );
 		$this->t['display_detail'] 			= $this->t['p']->get( 'display_detail', 1 );
 		$this->t['display_play'] 			= $this->t['p']->get( 'display_play', 0 );
+		$this->t['display_audio_player'] 	= Front::isAudioPlayerEnabled(1);
+		$this->t['display_audio_player_dock'] = Front::isAudioDockEnabled();
 		$this->t['playerwidth']				= $this->t['p']->get( 'player_width', 328 );
 		$this->t['playerheight']			= $this->t['p']->get( 'player_height', 200 );
 		$this->t['playermp3height']			= $this->t['p']->get( 'player_mp3_height', 30 );
@@ -118,7 +120,6 @@ class HtmlView extends BaseHtmlView
 
 		// Rating
 		if ($this->t['display_rating_file'] == 1 || $this->t['display_rating_file'] == 3) {
-			Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
 			Rate::renderRateFileJS(1);
 			$this->t['display_rating_file'] = 1;
 		} else {
@@ -184,11 +185,11 @@ class HtmlView extends BaseHtmlView
 			$this->t['buttonpl']->set('options', "window.open(this.href,'win2','width=".$windowWidthPl.",height=".$windowHeightPl.",scrollbars=yes,menubar=no,resizable=yes'); return false;");
 			$this->t['buttonpl']->set('optionsmp3', "window.open(this.href,'win2','width=".$windowWidthPl.",height=".$windowHeightPlMP3.",scrollbars=yes,menubar=no,resizable=yes'); return false;");
 		} else {
-			$wa = $document->getWebAssetManager();
+			/*$wa = $document->getWebAssetManager();
 			$wa->addInlineStyle(
 				"#sbox-window.phocadownloadplaywindow {background-color:#fff;padding:2px}\n"
 				. "#sbox-overlay.phocadownloadplayoverlay {background-color:#000;}\n"
-			);
+			);*/
 			$this->t['buttonpl'] = new \Joomla\Registry\Registry();
 			$this->t['buttonpl']->set('name', 'image');
 			$this->t['buttonpl']->set('modal', true);
@@ -252,37 +253,6 @@ class HtmlView extends BaseHtmlView
 		$this->_addBreadCrumbs( isset($menu->query['id']) ? $menu->query['id'] : 0, 1);
 
 		parent::display($tpl);
-
-		// Bootstrap 3 Layout
-	/*	$this->t['display_bootstrap3_layout']	= $this->t['p']->get( 'display_bootstrap3_layout', 0 );
-		if ((int)$this->t['display_bootstrap3_layout'] > 0) {
-
-			Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
-			if ((int)$this->t['display_bootstrap3_layout'] == 2) {
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.min.css' );
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.extended.css' );
-			}
-			// Loaded by jquery.framework;
-			//$document->addScript(JUri::root(true).'/media/com_phocadownload/bootstrap/js/bootstrap.min.js');
-			/*$document->addScript(JUri::root(true).'/media/com_phocadownload/js/jquery.equalheights.min.js');
-			$document->addScriptDeclaration(
-			'jQuery(window).load(function(){
-				jQuery(\'.ph-thumbnail\').equalHeights();
-			});');*//*
-		} else {
-			// Because of modals
-			//HTMLHelper::_('behavior.modal', 'a.pd-bs-modal-button');
-		}*/
-
-	/*	if (isset($this->category[0]) && is_object($this->category[0])){
-			$this->_prepareDocument($this->category[0]);
-		}
-
-		if ($this->t['display_bootstrap3_layout'] > 0) {
-			parent::display('bootstrap');
-		} else {
-			parent::display($tpl);
-		}*/
 
 	}
 

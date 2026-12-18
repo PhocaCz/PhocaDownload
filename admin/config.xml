@@ -288,6 +288,22 @@
 	<option value="0">COM_PHOCADOWNLOAD_NO</option>
 </field>
 
+<field name="display_audio_player" type="list" default="0" label="COM_PHOCADOWNLOAD_FIELD_DISPLAY_AUDIO_PLAYER_LABEL" description="COM_PHOCADOWNLOAD_FIELD_DISPLAY_AUDIO_PLAYER_DESC">
+	<option value="1">COM_PHOCADOWNLOAD_YES</option>
+	<option value="0">COM_PHOCADOWNLOAD_NO</option>
+</field>
+
+<field name="display_audio_player_views" type="list" multiple="true" default="1,2,3"  label="COM_PHOCADOWNLOAD_FIELD_DISPLAY_AUDIO_PLAYER_VIEWS_LABEL" description="COM_PHOCADOWNLOAD_FIELD_DISPLAY_AUDIO_PLAYER_VIEWS_DESC">
+	<option value="1">COM_PHOCADOWNLOAD_FIELD_VALUE_CATEGORY_VIEW</option>
+	<option value="2">COM_PHOCADOWNLOAD_FIELD_VALUE_FILE_VIEW</option>
+	<option value="3">COM_PHOCADOWNLOAD_FIELD_VALUE_PLAY_VIEW</option>
+</field>
+
+<field name="display_audio_player_dock" type="radio" layout="joomla.form.field.radio.switcher" default="0"  label="COM_PHOCADOWNLOAD_FIELD_DISPLAY_AUDIO_PLAYER_DOCK_LABEL" description="COM_PHOCADOWNLOAD_FIELD_DISPLAY_AUDIO_PLAYER_DOCK_DESC">
+	<option value="0">COM_PHOCADOWNLOAD_NO</option>
+	<option value="1">COM_PHOCADOWNLOAD_YES</option>
+</field>
+
 <field name="player_width" default="328" size="10" type="text" label="COM_PHOCADOWNLOAD_FIELD_PLAYER_WIDTH_LABEL" description="COM_PHOCADOWNLOAD_FIELD_PLAYER_WIDTH_DESC" />
 <field name="player_height" default="200" size="10" type="text" label="COM_PHOCADOWNLOAD_FIELD_PLAYER_HEIGHT_LABEL" description="COM_PHOCADOWNLOAD_FIELD_PLAYER_HEIGHT_DESC" />
 <field name="player_mp3_height" default="30" size="10" type="text" label="COM_PHOCADOWNLOAD_FIELD_PLAYER_MP3_HEIGHT_LABEL" description="COM_PHOCADOWNLOAD_FIELD_PLAYER_MP3_HEIGHT_DESC" />
@@ -534,12 +550,6 @@
 <field name="enable_multiple_upload_admin" type="list" default="1" label="COM_PHOCADOWNLOAD_FIELD_ENABLE_MU_ADMIN_LABEL" description="COM_PHOCADOWNLOAD_FIELD_ENABLE_MU_ADMIN_DESC">
 	<option value="1">COM_PHOCADOWNLOAD_YES</option>
 	<option value="0">COM_PHOCADOWNLOAD_NO</option>
-</field>
-
-<field name="multiple_upload_method" type="list" default="4" label="COM_PHOCADOWNLOAD_FIELD_MULTIPLE_UPLOAD_METHOD_LABEL" description="COM_PHOCADOWNLOAD_FIELD_MULTIPLE_UPLOAD_METHOD_DESC">
-	<option value="4">COM_PHOCADOWNLOAD_HTML5_UPLOADER</option>
-	<option value="5">COM_PHOCADOWNLOAD_BROWSERPLUS_UPLOADER</option>
-	<option value="6">COM_PHOCADOWNLOAD_HTML4_UPLOADER</option>
 </field>
 
 <field name="default_access" default="1" type="accesslevel" label="COM_PHOCADOWNLOAD_FIELD_DEFAULT_ACCESS_LABEL" description="COM_PHOCADOWNLOAD_FIELD_DEFAULT_ACCESS_DESC" class="form-select" size="1" />

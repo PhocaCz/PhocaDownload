@@ -17,6 +17,7 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Language\Text;
 use Phoca\Component\Phocadownload\Administrator\File\File;
 use Phoca\Component\Phocadownload\Administrator\Path\Path;
+use Phoca\Component\Phocadownload\Administrator\Render\Front;
 //jimport( 'joomla.application.component.view');
 
 class HtmlView extends BaseHtmlView
@@ -56,14 +57,13 @@ class HtmlView extends BaseHtmlView
 			echo Text::_('COM_PHOCADOWNLOAD_ERROR_NO_FILE_TO_PLAY_FOUND');exit;
 		}
 
-		$this->t['filetype']	= $fileExt;
-		if ($fileExt == 'mp3') {
-			$this->t['filetype'] 		= 'mp3';
-			$this->t['playerheight']	= $params->get( 'player_mp3_height', 30 );
-		} else if ($fileExt == 'ogg') {
-			$this->t['filetype'] 		= 'ogg';
+		$this->t['filetype']	= strtolower((string)$fileExt);
+		if (File::isAudio($file[0]->filename_play)) {
 			$this->t['playerheight']	= $params->get( 'player_mp3_height', 30 );
 		}
+
+		$this->t['display_audio_player'] = Front::isAudioPlayerEnabled(3);
+		$this->t['display_audio_player_dock'] = Front::isAudioDockEnabled();
 
 
         $this->t['file'] = $file;

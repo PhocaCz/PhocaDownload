@@ -380,7 +380,7 @@ class File
 	}
 
 	public static function canPlay( $fileName ) {
-		$fileExt 	= File::getExtension($fileName);
+		$fileExt 	= strtolower((string)File::getExtension($fileName));
 
 		$paramsC	= ComponentHelper::getParams('com_phocadownload');
 		$html5		= 1;//$paramsC->get( 'html5_play', 1 );
@@ -388,6 +388,11 @@ class File
 		if ($html5 == 1) {
 			switch($fileExt) {
 				case 'mp3':
+				case 'wav':
+				case 'm4a':
+				case 'aac':
+				case 'flac':
+				case 'oga':
 				case 'mp4':
 				//case 'flv':
 				case 'ogg':
@@ -416,6 +421,35 @@ class File
 			}
 		}
 		return false;
+	}
+
+	public static function isAudio(string $fileName): bool
+	{
+		$fileExt = strtolower((string)self::getExtension($fileName));
+
+		return in_array($fileExt, ['mp3', 'wav', 'ogg', 'oga', 'm4a', 'aac', 'flac'], true);
+	}
+
+	public static function getAudioMimeType(string $fileName): string
+	{
+		$fileExt = strtolower((string)self::getExtension($fileName));
+
+		switch ($fileExt) {
+			case 'wav':
+				return 'audio/wav';
+			case 'ogg':
+			case 'oga':
+				return 'audio/ogg';
+			case 'm4a':
+				return 'audio/mp4';
+			case 'aac':
+				return 'audio/aac';
+			case 'flac':
+				return 'audio/flac';
+			case 'mp3':
+			default:
+				return 'audio/mpeg';
+		}
 	}
 
 	public static function canPreview( $fileName ) {

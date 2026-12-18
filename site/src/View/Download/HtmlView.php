@@ -151,30 +151,7 @@ class HtmlView extends BaseHtmlView
 
 		parent::display($tpl);
 
-		// Bootstrap 3 Layout
-		/*$this->t['display_bootstrap3_layout']	= $this->t['p']->get( 'display_bootstrap3_layout', 0 );
-		if ($this->t['display_bootstrap3_layout'] > 0) {
-
-			Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
-			if ((int)$this->t['display_bootstrap3_layout'] == 2) {
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.min.css' );
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.extended.css' );
-			}
-			// Loaded by jquery.framework;
-			//$document->addScript(JUri::root(true).'/media/com_phocadownload/bootstrap/js/bootstrap.min.js');
-			/*$document->addScript(JUri::root(true).'/media/com_phocadownload/js/jquery.equalheights.min.js');
-			$document->addScriptDeclaration(
-			'jQuery(window).load(function(){
-				jQuery(\'.ph-thumbnail\').equalHeights();
-			});');*//*
-		}
-
-		if ($this->t['display_bootstrap3_layout'] > 0) {
-			parent::display('bootstrap');
-		} else {
-			parent::display($tpl);
-		}
-*/
+		
 	}
 
 	protected function _prepareDocument( $file) {

@@ -10,7 +10,10 @@
 defined('_JEXEC') or die('Restricted access');
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Layout\FileLayout;
 use Phoca\Component\Phocadownload\Administrator\Access\Access;
+use Phoca\Component\Phocadownload\Administrator\File\File as PhocaFile;
+use Phoca\Component\Phocadownload\Administrator\Render\Front;
 // USER RIGHT - Access of categories (if file is included in some not accessed category) - - - - -
 // ACCESS is handled in SQL query, ACCESS USER ID is handled here (specific users)
 $rightDisplay	= 0;
@@ -21,44 +24,51 @@ if (!empty($this->t['file'][0])) {
 
 if ($rightDisplay == 1) {
 
-	if ($this->t['html5_play'] == 1 && $this->t['filetype'] != 'flv') {
+	//if ($this->t['html5_play'] == 1 && $this->t['filetype'] != 'flv') {
 
-        // style because of iframe
-        echo '<div style="display: flex;align-items: center;justify-content: center;" class="ph-media-iframe-box">';
-		if ($this->t['filetype'] == 'mp3') {
-			echo '<audio width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
-			echo '<source src="'.$this->t['playfilewithpath'].'" type="audio/mpeg">';
-			echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
-			echo '</audio>'. "\n";
-		} else if ($this->t['filetype'] == 'mp4') {
-			echo '<video width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
-			echo '<source src="'.$this->t['playfilewithpath'].'" type="video/mp4">';
-			echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
-			echo '</video>'. "\n";
-		} else if ($this->t['filetype'] == 'ogg') {
-			echo '<audio width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
-			echo '<source src="'.$this->t['playfilewithpath'].'" type="audio/ogg">';
-			echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
-			echo '</audio>'. "\n";
-		} else if ($this->t['filetype'] == 'ogv') {
-			echo '<video width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
-			echo '<source src="'.$this->t['playfilewithpath'].'" type="video/ogg">';
-			echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
-			echo '</video>'. "\n";
-		} else if ($this->t['filetype'] == 'webm') {
-			echo '<video width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
-			echo '<source src="'.$this->t['playfilewithpath'].'" type="video/webm">';
-			echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
-			echo '</video>'. "\n";
-		}  /*else if ($this->t['filetype'] == 'flv') {
-            echo '<video width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
-            echo '<source src="'.$this->t['playfilewithpath'].'" type="video/x-flv">';
-            echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
-            echo '</video>'. "\n";
-        }*/
-        echo '</div>';
+		$playFileName = $this->t['file'][0]->filename_play ?? '';
+		if (!empty($this->t['display_audio_player']) && $playFileName !== '' && PhocaFile::isAudio($playFileName)) {
+			
+			echo '<div style="display: flex;align-items: center;justify-content: stretch; width: 100%;" class="ph-media-iframe-box">';
+			Front::renderAudioPlayerAssets();
+			$layoutAudioPlayer = new FileLayout('audio_player', null, array('component' => 'com_phocadownload'));
+			echo '<div style="flex: 1" class="pd-audio-wrap">';
+			echo $layoutAudioPlayer->render([
+				'id' => (int) ($this->t['file'][0]->id ?? 0),
+				'src' => $this->t['playfilewithpath'],
+				'title' => (string) ($this->t['file'][0]->title ?? $playFileName),
+				'index' => 0,
+			]);
+			echo '</div>';
+			echo '</div>';
+		} else {
+			// style because of iframe
+			echo '<div style="display: flex;align-items: center;justify-content: center;" class="ph-media-iframe-box">';
+			if (PhocaFile::isAudio($playFileName)) {
+				echo '<audio width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
+				echo '<source src="'.$this->t['playfilewithpath'].'" type="'.PhocaFile::getAudioMimeType($playFileName).'">';
+				echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
+				echo '</audio>'. "\n";
+			} else if ($this->t['filetype'] == 'mp4') {
+				echo '<video width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
+				echo '<source src="'.$this->t['playfilewithpath'].'" type="video/mp4">';
+				echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
+				echo '</video>'. "\n";
+			} else if ($this->t['filetype'] == 'ogv') {
+				echo '<video width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
+				echo '<source src="'.$this->t['playfilewithpath'].'" type="video/ogg">';
+				echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
+				echo '</video>'. "\n";
+			} else if ($this->t['filetype'] == 'webm') {
+				echo '<video width="'.$this->t['playerwidth'].'" height="'.$this->t['playerheight'].'" style="margin-top: 10px;" controls>';
+				echo '<source src="'.$this->t['playfilewithpath'].'" type="video/webm">';
+				echo Text::_('COM_PHOCADOWNLOAD_BROWSER_DOES_NOT_SUPPORT_AUDIO_VIDEO_TAG');
+				echo '</video>'. "\n";
+			}
+			echo '</div>';
+		}
 
-	} else {
+	/*} else {
 
 	//Flow Player
 	$versionFLP 	= '3.2.2';
@@ -89,7 +99,7 @@ if ($rightDisplay == 1) {
 		flowplayer("player", "<?php echo $this->t['playerpath']; ?>flowplayer-<?php echo $versionFLP ?>.swf");</script><?php
 	}
 	?></div></div><?php
-	}
+	} */
 } else {
 	echo Text::_('COM_PHOCADOWNLOAD_NO_RIGHTS_ACCESS_CATEGORY');
 }

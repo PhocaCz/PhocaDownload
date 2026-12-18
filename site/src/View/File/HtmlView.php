@@ -110,6 +110,8 @@ class HtmlView extends BaseHtmlView
 		$this->t['display_tags_links'] 		= $this->t['p']->get( 'display_tags_links', 0 );
 		$this->t['display_mirror_links'] 	= $this->t['p']->get( 'display_mirror_links', 0 );
 		$this->t['display_specific_layout']	= $this->t['p']->get( 'display_specific_layout', 0 );
+		$this->t['display_audio_player']	= Front::isAudioPlayerEnabled(2);
+		$this->t['display_audio_player_dock'] = Front::isAudioDockEnabled();
 		$this->t['display_detail']			= $this->t['p']->get( 'display_detail', 1);
 		$this->t['fb_comment_app_id']		= $this->t['p']->get( 'fb_comment_app_id', '' );
 		$this->t['fb_comment_width']		= $this->t['p']->get( 'fb_comment_width', '550' );
@@ -118,7 +120,6 @@ class HtmlView extends BaseHtmlView
 
 		// Rating
 		if ($this->t['display_rating_file'] == 2 || $this->t['display_rating_file'] == 3 ) {
-			Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery')->useScript('jquery-noconflict');
 			Rate::renderRateFileJS(1);
 			$this->t['display_rating_file'] = 1;
 		} else {
@@ -166,32 +167,6 @@ class HtmlView extends BaseHtmlView
 			$this->_prepareDocument($this->category[0], $this->file[0]);
 		}
 
-
-		// Bootstrap 3 Layout
-		/*$this->t['display_bootstrap3_layout']	= $this->t['p']->get( 'display_bootstrap3_layout', 0 );
-
-		if ($this->t['display_bootstrap3_layout'] > 0) {
-
-			Factory::getApplication()->getDocument()->getWebAssetManager()->useScript('jquery');
-			if ((int)$this->t['display_bootstrap3_layout'] == 2) {
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.min.css' );
-				HTMLHelper::stylesheet('media/com_phocadownload/bootstrap/css/bootstrap.extended.css' );
-			}
-			// Loaded by jquery.framework;
-			//$document->addScript(JUri::root(true).'/media/com_phocadownload/bootstrap/js/bootstrap.min.js');
-			/*$document->addScript(JUri::root(true).'/media/com_phocadownload/js/jquery.equalheights.min.js');
-			$document->addScriptDeclaration(
-			'jQuery(window).load(function(){
-				jQuery(\'.ph-thumbnail\').equalHeights();
-			});');*//*
-		}
-
-		if ($this->t['display_bootstrap3_layout'] > 0) {
-			parent::display('bootstrap');
-		} else {
-			parent::display($tpl);
-		}
-	*/
 
 		// Breadcrumb display:
 		// 0 - only menu link

@@ -13,6 +13,10 @@ use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 use Phoca\Component\Phocadownload\Administrator\Access\Access;
+use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\MVC\Factory\MVCFactoryInterface;
+use Joomla\Input\Input;
+
 
 class UserController extends BaseController
 
@@ -22,8 +26,8 @@ class UserController extends BaseController
 	public $url;
 	public $itemId;
 
-	public function __construct() {
-		parent::__construct();
+	public function __construct($config = [], ?MVCFactoryInterface $factory = null, ?CMSApplicationInterface $app = null, ?Input $input = null) {
+		parent::__construct($config, $factory, $app, $input);
 
 		$this->registerTask( 'unpublish', 'unpublish' );
 		$app					= Factory::getApplication();
