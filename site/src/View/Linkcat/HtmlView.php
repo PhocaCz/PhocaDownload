@@ -31,6 +31,9 @@ class HtmlView extends BaseHtmlView
 	protected $r;
 
 	function display($tpl = null) {
+		// Only logged-in users who can create/edit content may use the editor-button views
+		\Phoca\Component\Phocadownload\Administrator\Access\Access::checkLinkViewsAccess();
+
 		$app	= Factory::getApplication();
 		$db		= Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
 		$this->r = new AdminViews();
@@ -69,6 +72,7 @@ class HtmlView extends BaseHtmlView
 		$query = 'SELECT a.title AS text, a.id AS value, a.parent_id as parent_id'
 		. ' FROM #__phocadownload_categories AS a'
 		. ' WHERE a.published = 1'
+		. \Phoca\Component\Phocadownload\Administrator\Access\Access::getVisibleCategoryWhere('a', ' AND ')
 		//. ' AND a.approved = 1'
 		. ' ORDER BY a.ordering';
 		$db->setQuery( $query );

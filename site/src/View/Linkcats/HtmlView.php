@@ -30,6 +30,9 @@ class HtmlView extends BaseHtmlView
 	protected $r;
 
 	function display($tpl = null) {
+		// Only logged-in users who can create/edit content may use the editor-button views
+		\Phoca\Component\Phocadownload\Administrator\Access\Access::checkLinkViewsAccess();
+
 		$app	= Factory::getApplication();
 		$this->r = new AdminViews();
 		$this->t = Utils::setVars('linkcats');

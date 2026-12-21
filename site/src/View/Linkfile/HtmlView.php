@@ -30,6 +30,9 @@ class HtmlView extends BaseHtmlView
 	protected $r;
 
 	function display($tpl = null) {
+		// Only logged-in users who can create/edit content may use the editor-button views
+		\Phoca\Component\Phocadownload\Administrator\Access\Access::checkLinkViewsAccess();
+
 		$app = Factory::getApplication();
 		$this->r = new AdminViews();
 		$this->t = Utils::setVars('linkfile');
@@ -94,7 +97,8 @@ class HtmlView extends BaseHtmlView
 			$javascript	= '';
 		}
 		// get list of categories for dropdown filter
-		$filter = '';
+		// Show only categories the user may see
+		$filter = \Phoca\Component\Phocadownload\Administrator\Access\Access::getVisibleCategoryWhere('cc', ' WHERE ');
 
 		//if ($filter_sectionid > 0) {
 		//	$filter = ' WHERE cc.section = '.$db->Quote($filter_sectionid);

@@ -33,6 +33,12 @@ $app = Factory::getApplication();
 			$cachable 	= true;
 		}
 		
+		// Editor-button (link) views list internal data - allow only users who can create/edit content
+		$linkViews = ['links', 'linkcats', 'linkcat', 'linkfile', 'linkytb'];
+		if (in_array(strtolower((string)$app->getInput()->getCmd('view', '')), $linkViews, true)) {
+			\Phoca\Component\Phocadownload\Administrator\Access\Access::checkLinkViewsAccess();
+		}
+
 		//$document 	= $app->getDocument();
 
 		$safeurlparams = array('catid'=>'INT','id'=>'INT','cid'=>'ARRAY','year'=>'INT','month'=>'INT','limit'=>'INT','limitstart'=>'INT',

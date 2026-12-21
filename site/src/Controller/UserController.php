@@ -9,6 +9,7 @@
 namespace Phoca\Component\Phocadownload\Site\Controller;
 defined('_JEXEC') or die();
 use Joomla\CMS\Factory;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
@@ -51,9 +52,16 @@ class UserController extends BaseController
 		$post['limitstart']	= $app->getInput()->get( 'limitstart', '', 'int' );
 		$model = Factory::getApplication()->bootComponent('com_phocadownload')->getMVCFactory()->createModel('User', 'Site');
 
+		// The user control panel must be enabled and the user must be logged in
+		$user				= $app->getIdentity();
+		if ((int)ComponentHelper::getParams('com_phocadownload')->get('enable_user_cp', 0) == 0 || !$user || $user->guest) {
+			$app->enqueueMessage($this->loginString, 'error');
+			$app->redirect($this->loginUrl);
+			return;
+		}
+
 		// USER RIGHT - Delete
 		// 2, 2 means that user access will be ignored in function getUserRight for display Delete button
-		$user				= $app->getIdentity();
 		$rightDisplayDelete	= 0;
 		$catAccess			= Access::getCategoryAccessByFileId((int)$post['id']);
 		if (!empty($catAccess)) {
