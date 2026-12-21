@@ -3,6 +3,15 @@
 	<changelog>
 		<element>com_phocadownload</element>
 		<type>component</type>
+		<version>6.1.9</version>
+		<security>
+			<item><![CDATA[Prevented guests from listing restricted, unpublished, or scheduled files and categories through editor-button link views.]]></item>
+			<item><![CDATA[Prevented guests from downloading files whose category is unpublished]]></item>
+		</security>
+	</changelog>
+	<changelog>
+		<element>com_phocadownload</element>
+		<type>component</type>
 		<version>6.1.8</version>
 		<addition>
 			<item><![CDATA[Added information on using files for play and preview]]></item>

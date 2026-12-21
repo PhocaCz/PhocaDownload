@@ -23,6 +23,9 @@ class phocaDownloadViewphocaDownloadLinkCats extends HtmlView
 	protected $r;
 
 	function display($tpl = null) {
+		// Only logged-in users who can create/edit content may use the editor-button views
+		PhocaDownloadAccess::checkLinkViewsAccess();
+
 		$app	= Factory::getApplication();
 		$this->r = new PhocaDownloadRenderAdminViews();
 		$this->t = PhocaDownloadUtils::setVars('linkcats');

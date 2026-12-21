@@ -214,6 +214,29 @@ class PhocaDownloadModelPhocaDownloadLinkFile extends BaseDatabaseModel
 		$where[] = 'a.approved 	= 1';
 		$where[] = 'a.textonly <> 1';
 
+		// Apply the same visibility rules as in the public category / file views
+		$user = Factory::getUser();
+		if (!$user->authorise('core.manage', 'com_phocadownload')) {
+			$db       = $this->_db;
+			$nullDate = $db->getNullDate();
+			$now      = $db->Quote(Factory::getDate()->toSql());
+			$levels   = implode(',', array_map('intval', $user->getAuthorisedViewLevels()));
+			$where[]  = 'cc.published = 1';
+			$where[]  = 'cc.access IN ('.$levels.')';
+			$where[]  = 'a.access IN ('.$levels.')';
+			$uid     = (int)$user->id;
+			$uList   = 'REPLACE(cc.accessuserid, \' \', \'\')';
+			$uCond   = 'FIND_IN_SET('.$uid.', '.$uList.') > 0';
+			if ($uid > 0) {
+				// -1 in the list = all registered users
+				$uCond .= ' OR FIND_IN_SET(\'-1\', '.$uList.') > 0';
+			}
+			// accessuserid narrows the access level: if a list is set, the user must be in it
+			$where[]  = '(cc.accessuserid IS NULL OR cc.accessuserid = \'\' OR '.$uCond.')';
+			$where[]  = '(a.publish_up = '.$db->Quote($nullDate).' OR a.publish_up IS NULL OR a.publish_up <= '.$now.')';
+			$where[]  = '(a.publish_down = '.$db->Quote($nullDate).' OR a.publish_down IS NULL OR a.publish_down >= '.$now.')';
+		}
+
 		$where 		= ( count( $where ) ? ' WHERE '. implode( ' AND ', $where ) : '' );
 		return $where;
 	}

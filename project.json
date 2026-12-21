@@ -10,6 +10,7 @@
 	"description": "Phoca Download is download manager for Joomla! CMS. It includes component, modules and plugins and allows displaying files on website which can be downloaded (previewed, played) by website visitors.",
 	"projectUrl": "https://www.phoca.cz/phocadownload",
 	"projectDocumentationUrl": "https://www.phoca.cz/documentation/category/17-phoca-download-component",
+	"projectDownloadInformation": "https://www.phoca.cz/download/68-phoca-download/4-phoca-download-component",
 	"projectMainComponent": "Phoca Download",
 	"projectMainComponentInfoUrl": "https://www.phoca.cz/project/phocadownload-joomla-download",
 	"projectDemo" : {

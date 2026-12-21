@@ -391,6 +391,8 @@ class PhocaDownloadDownload
 		$wheres[] 	= " c.published = 1";
 		$wheres[] 	= " c.approved 	= 1";
 		$wheres[] 	= " c.catid = cc.id";
+		// Category must be published (1) or archived (2 - rejected below with a specific message)
+		$wheres[] 	= " cc.published IN (1, 2)";
 
 		if ($type == 1) {
 			// Unique download link does not have any access

@@ -11,6 +11,53 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Component\ComponentHelper;
 class PhocaDownloadAccess
 {
+	/**
+	 * SQL condition (with a leading keyword, e.g. ' AND ' or ' WHERE ') which keeps only categories
+	 * the current user may see. Empty string for users who can manage the component.
+	 */
+	public static function getVisibleCategoryWhere($alias = 'cc', $keyword = ' AND ') {
+		$user = Factory::getUser();
+		if ($user->authorise('core.manage', 'com_phocadownload')) {
+			return '';
+		}
+		$alias   = preg_replace('/[^a-zA-Z0-9_]/', '', $alias);
+		$levels  = implode(',', array_map('intval', $user->getAuthorisedViewLevels()));
+		$uid     = (int)$user->id;
+		$uList   = 'REPLACE('.$alias.'.accessuserid, \' \', \'\')';
+		$uCond   = 'FIND_IN_SET('.$uid.', '.$uList.') > 0';
+		if ($uid > 0) {
+			// -1 in the list = all registered users
+			$uCond .= ' OR FIND_IN_SET(\'-1\', '.$uList.') > 0';
+		}
+		return $keyword.$alias.'.published = 1 AND '.$alias.'.access IN ('.$levels.')'
+			.' AND ('.$alias.'.accessuserid IS NULL OR '.$alias.'.accessuserid = \'\' OR '.$uCond.')';
+	}
+
+	/**
+	 * Editor-button (link) views list internal data. Only logged-in users who can create/edit content may use them.
+	 */
+	public static function canUseLinkViews() {
+		$user = Factory::getUser();
+		if ($user->guest) {
+			return false;
+		}
+		foreach (array('com_content', 'com_phocadownload') as $asset) {
+			if ($user->authorise('core.create', $asset) || $user->authorise('core.edit', $asset) || $user->authorise('core.edit.own', $asset)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Throws 403 if the current user is not allowed to use the link views.
+	 */
+	public static function checkLinkViewsAccess() {
+		if (!self::canUseLinkViews()) {
+			throw new \Exception(\Joomla\CMS\Language\Text::_('JERROR_ALERTNOAUTHOR'), 403);
+		}
+	}
+
 	public static function getCategoryAccess($id) {
 
 		$output = array();

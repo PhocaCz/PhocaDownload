@@ -29,6 +29,12 @@ class PhocaDownloadController extends BaseController
 			$cachable 	= true;
 		}
 		
+		// Editor-button (link) views list internal data - allow only users who can create/edit content
+		$linkViews = array('phocadownloadlinks', 'phocadownloadlinkcats', 'phocadownloadlinkcat', 'phocadownloadlinkfile', 'phocadownloadlinkytb');
+		if (in_array(strtolower((string)Factory::getApplication()->getInput()->getCmd('view', '')), $linkViews, true)) {
+			PhocaDownloadAccess::checkLinkViewsAccess();
+		}
+
 		$document 	= Factory::getDocument();
 
 		$safeurlparams = array('catid'=>'INT','id'=>'INT','cid'=>'ARRAY','year'=>'INT','month'=>'INT','limit'=>'INT','limitstart'=>'INT',

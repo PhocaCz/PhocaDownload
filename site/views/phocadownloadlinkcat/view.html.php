@@ -21,6 +21,9 @@ class phocaDownloadViewphocaDownloadLinkCat extends HtmlView
 	protected $r;
 
 	function display($tpl = null) {
+		// Only logged-in users who can create/edit content may use the editor-button views
+		PhocaDownloadAccess::checkLinkViewsAccess();
+
 		$app	= Factory::getApplication();
 		$db		= Factory::getDBO();
 		$this->r = new PhocaDownloadRenderAdminViews();
@@ -59,6 +62,7 @@ class phocaDownloadViewphocaDownloadLinkCat extends HtmlView
 		$query = 'SELECT a.title AS text, a.id AS value, a.parent_id as parent_id'
 		. ' FROM #__phocadownload_categories AS a'
 		. ' WHERE a.published = 1'
+		. PhocaDownloadAccess::getVisibleCategoryWhere('a', ' AND ')
 		//. ' AND a.approved = 1'
 		. ' ORDER BY a.ordering';
 		$db->setQuery( $query );

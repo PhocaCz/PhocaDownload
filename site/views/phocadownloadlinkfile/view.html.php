@@ -25,6 +25,9 @@ class PhocaDownloadViewPhocaDownloadLinkFile extends HtmlView
 	protected $r;
 
 	function display($tpl = null) {
+		// Only logged-in users who can create/edit content may use the editor-button views
+		PhocaDownloadAccess::checkLinkViewsAccess();
+
 		$app = Factory::getApplication();
 		$this->r = new PhocaDownloadRenderAdminViews();
 		$this->t = PhocaDownloadUtils::setVars('linkfile');
@@ -89,7 +92,8 @@ class PhocaDownloadViewPhocaDownloadLinkFile extends HtmlView
 			$javascript	= '';
 		}
 		// get list of categories for dropdown filter
-		$filter = '';
+		// Show only categories the user may see
+		$filter = PhocaDownloadAccess::getVisibleCategoryWhere('cc', ' WHERE ');
 
 		//if ($filter_sectionid > 0) {
 		//	$filter = ' WHERE cc.section = '.$db->Quote($filter_sectionid);

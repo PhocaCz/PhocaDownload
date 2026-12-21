@@ -8,6 +8,7 @@
  */
 defined('_JEXEC') or die();
 use Joomla\CMS\Factory;
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Language\Text;
 
@@ -43,9 +44,16 @@ class PhocaDownloadControllerUser extends PhocaDownloadController
 		$post['limitstart']	= $app->getInput()->get( 'limitstart', '', 'int' );
 		$model 				= $this->getModel('user');
 
+		// The user control panel must be enabled and the user must be logged in
+		$user				= Factory::getUser();
+		if ((int)ComponentHelper::getParams('com_phocadownload')->get('enable_user_cp', 0) == 0 || $user->guest) {
+			$app->enqueueMessage($this->loginString, 'error');
+			$app->redirect($this->loginUrl);
+			return;
+		}
+
 		// USER RIGHT - Delete
 		// 2, 2 means that user access will be ignored in function getUserRight for display Delete button
-		$user				= Factory::getUser();
 		$rightDisplayDelete	= 0;
 		$catAccess			= PhocaDownloadAccess::getCategoryAccessByFileId((int)$post['id']);
 		if (!empty($catAccess)) {
