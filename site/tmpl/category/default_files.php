@@ -521,6 +521,8 @@ if (!empty($this->files)) {
 					'src' => $playFilePath . $v->filename_play,
 					'title' => (string) ($v->title != '' ? $v->title : $v->filename_play),
 					'index' => $audioTrackIndex,
+					'params' => (string) ($v->params ?? ''),
+					'filename' => (string) ($v->filename_play ?? ''),
 				]);
 				$audioTrackIndex++;
 			}

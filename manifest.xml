@@ -88,7 +88,7 @@
 		<downloads>
 			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaDownload/releases/download/7.0.0Beta/com_phocadownload_v7.0.0Beta.zip</downloadurl>
 		</downloads>
-		<sha512>24fafb424efa023f9d2c4782a898ef494b7830fdeaeef32ee2b9de125c8505ec0872e18afd2f78f405d7ff45babe48c3bd53492fd1c6806aface9be905734ed7</sha512>
+		<sha512>053546cd39295919edf3d412ff6b36f84e4bbcea5826917538e821556a8973bb91c3a6e180beb3c2d13d248a62a9c69ab9cb7f5d71226883dcebe48ab30af3a2</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>

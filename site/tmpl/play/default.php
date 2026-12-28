@@ -38,6 +38,8 @@ if ($rightDisplay == 1) {
 				'src' => $this->t['playfilewithpath'],
 				'title' => (string) ($this->t['file'][0]->title ?? $playFileName),
 				'index' => 0,
+				'params' => (string) ($this->t['file'][0]->params ?? ''),
+				'filename' => (string) ($this->t['file'][0]->filename_play ?? ''),
 			]);
 			echo '</div>';
 			echo '</div>';

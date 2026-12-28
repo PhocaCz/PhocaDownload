@@ -125,6 +125,8 @@ $app = Factory::getApplication();
 					'src' => $playFilePath . $v->filename_play,
 					'title' => (string) ($v->title != '' ? $v->title : $v->filename_play),
 					'index' => 0,
+					'params' => (string) ($v->params ?? ''),
+					'filename' => (string) ($v->filename_play ?? ''),
 				]);
 			}
 

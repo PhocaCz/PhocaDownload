@@ -10,6 +10,7 @@
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Language\Text;
+use Phoca\Component\Phocadownload\Administrator\Audio\Waveform;
 use Phoca\Component\Phocadownload\Administrator\File\File as PhocaFile;
 
 $d = $displayData;
@@ -23,6 +24,7 @@ $index = (int) ($d['index'] ?? 0);
 $ext = strtoupper((string) PhocaFile::getExtension($src));
 $mimeType = PhocaFile::getAudioMimeType($src);
 $seed = number_format($index * 1.7 + 0.6, 2, '.', '');
+$peaks = Waveform::getPeaks($d['params'] ?? '', (string) ($d['filename'] ?? ''));
 $trackId = 'pdAudioTrack' . (int) ($d['id'] ?? $index);
 
 $escapedSrc = htmlspecialchars($src, ENT_QUOTES, 'UTF-8');
@@ -47,7 +49,7 @@ $iconPause = '<svg class="pd-audio-icon-pause" viewBox="0 0 24 24" aria-hidden="
 	</div>
 
 	<div class="pd-audio-wave-row">
-		<canvas class="pd-audio-wave" data-seed="<?php echo $seed; ?>" role="slider" tabindex="0" aria-label="<?php echo htmlspecialchars(Text::_('COM_PHOCADOWNLOAD_AUDIO_SEEK') . ($title !== '' ? ': ' . $title : ''), ENT_QUOTES, 'UTF-8'); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
+		<canvas class="pd-audio-wave" data-seed="<?php echo $seed; ?>"<?php if ($peaks) : ?> data-peaks="<?php echo implode(',', $peaks); ?>"<?php endif; ?> role="slider" tabindex="0" aria-label="<?php echo htmlspecialchars(Text::_('COM_PHOCADOWNLOAD_AUDIO_SEEK') . ($title !== '' ? ': ' . $title : ''), ENT_QUOTES, 'UTF-8'); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
 		<div class="pd-audio-times">
 			<span class="pd-audio-cur">0:00</span>
 			<span class="pd-audio-dur">0:00</span>

@@ -103,6 +103,15 @@ class HtmlView extends BaseHtmlView
 			//ToolbarHelper::deleteList( Text::_( $this->t['l'].'_WARNING_DELETE_ITEMS' ), $this->t['tasks'].'.delete', $this->t['l'].'_DELETE');
 		}
 
+		if ($canDo->get('core.edit')) {
+			$childBar->standardButton('waveform')->text($this->t['l'].'_WAVEFORM_CREATE')->task($this->t['tasks'].'.waveform')->icon('icon-music')->listCheck(true);
+
+			foreach (['PROCESSING', 'CHANGED', 'SKIPPED', 'FAILED', 'DONE'] as $key) {
+				Text::script($this->t['l'].'_WAVEFORM_'.$key);
+			}
+			$app->getDocument()->getWebAssetManager()->registerAndUseScript('com_phocadownload.admin.waveform', 'media/com_phocadownload/js/administrator/waveform.js', ['version' => 'auto'], ['defer' => true], ['core']);
+		}
+
 		// Add a batch button
 		if ($user->authorise('core.edit'))
 		{

@@ -19,6 +19,8 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Factory;
 use Joomla\Utilities\ArrayHelper;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Response\JsonResponse;
+use Phoca\Component\Phocadownload\Administrator\Audio\Waveform;
 /* jimport('joomla.application.component.controlleradmin'); */
 
 class FilesController extends AdminController
@@ -78,6 +80,52 @@ class FilesController extends AdminController
 		}
 
 		$this->setRedirect(Route::_('index.php?option='.$this->option.'&view='.$this->view_list, false));
+	}
+
+	/** AJAX: play files of the selected items */
+	public function waveformList() {
+		$this->checkWaveformRequest();
+		$ids = ArrayHelper::toInteger($this->input->post->get('cid', array(), 'array'));
+
+		$list = array();
+		foreach (Waveform::getFiles($ids) as $file) {
+			$exists = Waveform::getPlayFilePath((string) $file->filename_play) !== '';
+			$list[] = array(
+				'id'    => (int) $file->id,
+				'title' => $file->title,
+				'file'  => $file->filename_play,
+				'url'   => $exists ? Waveform::getPlayFileUrl($file->filename_play) : ''
+			);
+		}
+		$this->sendJson(new JsonResponse($list));
+	}
+
+	/** AJAX: save the graph of one file */
+	public function waveformSave() {
+		$this->checkWaveformRequest();
+		$id    = $this->input->post->getInt('id');
+		$peaks = explode(',', $this->input->post->getString('peaks', ''));
+
+		if (Waveform::store($id, $peaks)) {
+			$this->sendJson(new JsonResponse());
+		}
+		$this->sendJson(new JsonResponse(null, Text::_('COM_PHOCADOWNLOAD_WAVEFORM_ERROR_SAVE'), true));
+	}
+
+	private function checkWaveformRequest() {
+		if (!Session::checkToken()) {
+			$this->sendJson(new JsonResponse(null, Text::_('JINVALID_TOKEN'), true));
+		}
+		if (!$this->app->getIdentity()->authorise('core.edit', $this->option)) {
+			$this->sendJson(new JsonResponse(null, Text::_('JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED'), true));
+		}
+	}
+
+	private function sendJson(JsonResponse $response) {
+		$this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
+		$this->app->sendHeaders();
+		echo $response;
+		$this->app->close();
 	}
 
 	public function saveOrderAjax() {
