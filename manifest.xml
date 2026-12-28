@@ -82,13 +82,13 @@
 		<description><![CDATA[ Phoca Download is download manager for Joomla! CMS. It includes component, modules and plugins and allows displaying files on website which can be downloaded (previewed, played) by website visitors. ]]></description>
 		<element>com_phocadownload</element>
 		<type>component</type>
-		<version>7.0.0Alpha6</version>
-		<infourl title="Phoca Download 7.0.0Alpha6">http://www.phoca.cz/version/index.php?phocadownload=7.0.0Alpha6</infourl>
+		<version>7.0.0Alpha7</version>
+		<infourl title="Phoca Download 7.0.0Alpha7">http://www.phoca.cz/version/index.php?phocadownload=7.0.0Alpha7</infourl>
 		<changelogurl>https://raw.githubusercontent.com/PhocaCz/PhocaDownload/master/changelog7.xml</changelogurl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaDownload/releases/download/7.0.0Alpha6/com_phocadownload_v7.0.0Alpha6.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/PhocaCz/PhocaDownload/releases/download/7.0.0Alpha7/com_phocadownload_v7.0.0Alpha7.zip</downloadurl>
 		</downloads>
-		<sha512>7771f2af7d7f05d3b590b5c305d40f70e3fd8ef0c81f50f274336b49b43d430a364de91e0b95cb42dc5b23cbf1639fafe10f924470809521906f4efe95f6d663</sha512>
+		<sha512>1a5bfd532ee68717b002c0f44af90724908e4c536297e5e9d8f5d4ae06a986df0b0452f0d2027fafba16ed44d0187cb09931ddfa3c290f66791865a81a877e4c</sha512>
 		<tags>
 			<tag>stable</tag>
 		</tags>
